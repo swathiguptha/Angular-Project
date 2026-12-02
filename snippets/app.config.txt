@@ -1,0 +1,9 @@
+// Open the app.config.ts that "ng new" generated. Do NOT replace the file.
+// Keep everything already in it, and just ADD these two things:
+
+// 1) imports at the top
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { authInterceptor, errorInterceptor } from './core/interceptors';
+
+// 2) inside the providers: [ ... ] array (provideRouter(routes) must already be there)
+provideHttpClient(withInterceptors([authInterceptor, errorInterceptor])),

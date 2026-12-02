@@ -1,0 +1,31 @@
+// Open the root component that "ng new" generated (src/app/app.ts or app.component.ts).
+// Keep your existing class name (App or AppComponent). Make it look like this:
+
+import { Component, inject } from '@angular/core';
+import { RouterLink, RouterOutlet } from '@angular/router';
+import { AuthService } from './auth/auth.service';
+
+@Component({
+  selector: 'app-root',
+  imports: [RouterOutlet, RouterLink],
+  template: `
+    <nav style="display:flex;gap:12px;align-items:center">
+      @if (auth.isLoggedIn()) {
+        <a routerLink="/dashboard">Dashboard</a>
+        <a routerLink="/products">Products</a>
+        <span>Hi, {{ auth.user()?.name }}</span>
+        <button (click)="auth.logout()">Logout</button>
+      } @else {
+        <a routerLink="/login">Login</a>
+        <a routerLink="/register">Register</a>
+      }
+    </nav>
+    <hr />
+    <router-outlet />
+  `,
+})
+export class App {            // <- keep your existing class name
+  auth = inject(AuthService);
+}
+
+// If the generated component uses templateUrl / styleUrl, replace them with the inline template above.

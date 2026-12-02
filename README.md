@@ -42,3 +42,5 @@ ng serve -o        # Angular app   -> http://localhost:4200
 ## Notes
 Learning setup only: passwords are plain text and the token is fake.
 A real backend hashes passwords (bcrypt/Argon2), returns a signed JWT, and ideally uses HttpOnly cookies.
+
+# New sample angular project yet to test on my local machine
